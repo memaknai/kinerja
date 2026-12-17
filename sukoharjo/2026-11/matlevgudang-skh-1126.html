@@ -1,0 +1,2248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Laporan Eksekutif Maturity Level Gudang Distribusi PLN &amp; Evaluasi UP3 Sukoharjo (2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing Style Tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 2. Extended Surface & Status Tokens (no raw values in body) */
+      --tag-warm-bg: #f5e6c4;
+      --tag-pine-bg: #e3f0ea;
+      --tag-slate-bg: #e4edf0;
+      --tag-error-bg: #fceae8;
+      --zone-forklift-bg: #f7e6b7;
+      --zone-pedestrian-bg: #e2efe8;
+      --border-soft: #c8c4b8;
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #2b6e52;
+      --warning: #9c6500;
+      --focus: #1f4e5f;
+
+      /* Type scale - Narrative */
+      --display-size: clamp(2.25rem, 1.5rem + 2.8vw, 3.5rem);
+      --headline-size: clamp(1.625rem, 1.25rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .report-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 24ch;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin-top: var(--space-md);
+      margin-bottom: 0;
+      max-width: 68ch;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .section-lead {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 65ch;
+    }
+
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .prose-muted {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    /* Jump Navigation */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      margin-top: var(--space-lg);
+      border-top: var(--card-border);
+    }
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--secondary);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .jump-link:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+
+    /* KPI Figure Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-card.highlight-card {
+      border-top: 3px solid var(--primary-container);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.35rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .figure-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    /* Status Badges & Tags */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      width: fit-content;
+      letter-spacing: 0.03em;
+    }
+    .badge-positive {
+      background: var(--tag-pine-bg);
+      color: var(--positive);
+    }
+    .badge-warning {
+      background: var(--tag-warm-bg);
+      color: var(--tertiary);
+    }
+    .badge-slate {
+      background: var(--tag-slate-bg);
+      color: var(--secondary);
+    }
+    .badge-error {
+      background: var(--tag-error-bg);
+      color: var(--error);
+    }
+    .badge-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Asymmetric Layout Grids */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-grid-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Card Wrapper for Container Queries */
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    /* Aside / Methodology Callout */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    /* Formula Display */
+    .formula-box {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-left: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    /* Maturity Scale Strip */
+    .scale-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .scale-item {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr) 110px;
+      gap: var(--space-sm);
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+    }
+    .scale-item.active-level {
+      border-color: var(--secondary);
+      background: var(--tag-slate-bg);
+    }
+    .scale-item.target-level {
+      border-color: var(--tertiary);
+      background: var(--tag-warm-bg);
+    }
+    .mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    /* Interactive Controls */
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-high);
+    }
+    .btn.is-active, .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.is-active:hover, .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.04em;
+    }
+    .select-input, .text-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-soft);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+    .text-input {
+      padding-right: var(--space-md);
+    }
+
+    /* Simulator Sliders */
+    .sim-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .slider-item {
+      display: grid;
+      gap: var(--space-xs);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+    .slider-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .slider-name {
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+    .slider-weight {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .slider-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 84px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 36px;
+      cursor: pointer;
+    }
+    .num-input {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      text-align: right;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    /* Chart Containers */
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .chart-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 340px;
+    }
+    .chart-box-tall {
+      position: relative;
+      width: 100%;
+      min-height: 540px;
+    }
+    .chart-box-radar {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+    }
+
+    /* Tables */
+    .table-scroll {
+      overflow-x: auto;
+      border-top: var(--section-rule);
+      margin-top: var(--space-sm);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+      font-size: 0.9rem;
+    }
+    table.data-table th {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+    table.data-table th.num, table.data-table td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    table.data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: middle;
+    }
+    table.data-table tr.row-highlight {
+      background: var(--tag-warm-bg);
+      font-weight: 600;
+    }
+    table.data-table tr.row-avg {
+      background: var(--surface-container);
+      font-weight: 600;
+    }
+    .sort-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      text-transform: inherit;
+      letter-spacing: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .sort-btn:hover {
+      color: var(--on-surface);
+    }
+
+    /* Insight Cards */
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+      margin-bottom: var(--space-sm);
+    }
+    .card-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      line-height: 1.25;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    /* Interactive Warehouse Floorplan (SPLN U2.011-2: 2026) */
+    .warehouse-map {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      margin-bottom: var(--space-md);
+    }
+    .wh-zone {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      min-height: 112px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .wh-zone:hover {
+      border-color: var(--secondary);
+    }
+    .wh-zone.is-selected {
+      border-color: var(--primary);
+      background: var(--tag-warm-bg);
+    }
+    .wh-corridor {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: var(--space-sm);
+    }
+    .corridor-lane {
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .lane-forklift {
+      background: var(--zone-forklift-bg);
+      color: var(--tertiary);
+      border: 1px dashed var(--tertiary);
+    }
+    .lane-pedestrian {
+      background: var(--zone-pedestrian-bg);
+      color: var(--positive);
+      border: 1px solid var(--positive);
+    }
+
+    /* Action Checklist */
+    .action-item {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: start;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+    .action-check {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--positive);
+      cursor: pointer;
+    }
+    .action-item.is-done {
+      background: var(--surface-container);
+    }
+    .action-item.is-done .action-title {
+      text-decoration: line-through;
+      color: var(--on-surface-variant);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container Queries */
+    @container (max-width: 500px) {
+      .scale-item {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+      .action-item {
+        grid-template-columns: 24px minmax(0, 1fr);
+      }
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 900px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .split-grid, .split-grid-reverse {
+        grid-template-columns: 1fr;
+      }
+      .warehouse-map {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .wh-corridor {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .warehouse-map {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- OPENING HEADER & EXECUTIVE SUMMARY -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Briefing Eksekutif</span>
+          <span class="dossier-meta">Standar SPLN U2.011-2: 2026 &middot; Realisasi TW2 s.d. Nov 2026</span>
+        </div>
+        <span class="dossier-meta">Fokus Unit: UP3 Sukoharjo (SKH)</span>
+      </div>
+
+      <h1 class="report-title">Maturity Level Gudang Distribusi PLN &amp; Evaluasi Kritis UP3 Sukoharjo</h1>
+      <p class="standfirst">
+        Realisasi November 2026 membawa UP3 Sukoharjo kembali ke Level 5 (Skor 91,83 / Matlev 4,59), namun fluktuasi tajam pada triwulan III membuktikan bahwa keunggulan tata kelola tidak cukup tanpa pengendalian aktif atas penghapusan ATTB dan material slow moving.
+      </p>
+
+      <nav class="jump-nav" aria-label="Navigasi bagian laporan">
+        <a class="jump-link" href="#sec-konsep">01 &middot; Konsep &amp; Simulator</a>
+        <a class="jump-link" href="#sec-peta">02 &middot; Peta Nasional &amp; Jateng</a>
+        <a class="jump-link" href="#sec-skh">03 &middot; Realisasi UP3 Sukoharjo</a>
+        <a class="jump-link" href="#sec-kritis">04 &middot; Temuan &amp; Strategi</a>
+      </nav>
+
+      <div class="kpi-grid">
+        <article class="figure-card highlight-card">
+          <span class="figure-label">Matlev SKH Nov 2026</span>
+          <span class="figure-value">4,59</span>
+          <span class="badge badge-positive">Skor 91,83 &middot; Level 5</span>
+          <span class="figure-sub">Pulih +0,27 poin Matlev (+5,50 skor) dari koreksi TW3 (4,32).</span>
+        </article>
+
+        <article class="figure-card">
+          <span class="figure-label">Posisi SKH Se-Jateng (TW2)</span>
+          <span class="figure-value">Rank 5</span>
+          <span class="badge badge-slate">4,43 (Skor 88,67)</span>
+          <span class="figure-sub">Melampaui rerata UID Jateng (4,39 / 87,75) dari 13 unit pelaksana.</span>
+        </article>
+
+        <article class="figure-card">
+          <span class="figure-label">Posisi UID Jateng Nasional</span>
+          <span class="figure-value">4,34</span>
+          <span class="badge badge-positive">+0,16 vs Nasional (4,18)</span>
+          <span class="figure-sub">Sejajar dengan UID Jakarta Raya &amp; Jawa Barat pada papan atas TW2.</span>
+        </article>
+
+        <article class="figure-card">
+          <span class="figure-label">Titik Tekan Kritis SKH</span>
+          <span class="figure-value">22,5 / 30</span>
+          <span class="badge badge-warning">Aspek Kinerja (Bobot 30%)</span>
+          <span class="figure-sub">Turun dari 24 (TW2) ke 18 (TW3) akibat ATTB &amp; MRWI; menyisakan celah 7,5 poin.</span>
+        </article>
+      </div>
+    </header>
+
+    <!-- SECTION 01: KONSEP PENGUKURAN & SPLN U2.011-2: 2026 -->
+    <section id="sec-konsep" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Bagian 01</span>
+          <span class="dossier-meta">Kerangka Pengukuran &amp; Pedoman SPLN U2.011-2: 2026</span>
+        </div>
+        <span class="dossier-meta">6 Aspek &middot; 5 Tingkat Kematangan</span>
+      </div>
+
+      <h2 class="section-title">Enam puluh persen skor Matlev ditentukan oleh Tata Kelola dan Kinerja</h2>
+      <p class="section-lead">
+        Berpedoman pada SPLN U2.011-2: 2026 tentang Pedoman Desain dan Tata Letak Gudang Distribusi, evaluasi Maturity Level mengonversi skor total 0&ndash;100 dari enam aspek terstruktur menjadi skala 0,00&ndash;5,00.
+      </p>
+
+      <div class="split-grid">
+        <div class="figure-card card-wrapper">
+          <h3 class="chart-title">Struktur Pembobotan 6 Aspek &amp; Skala Kematangan</h3>
+          <p class="chart-subtitle">Dua aspek utama (Tata Kelola &amp; Kinerja) memegang 60% bobot penilaian total</p>
+          <div class="chart-box" style="min-height: 260px;">
+            <canvas id="weightsChart" aria-label="Grafik pembobotan enam aspek Maturity Level Gudang"></canvas>
+          </div>
+
+          <div class="formula-box">
+            <strong>Formula Konversi:</strong> Nilai Matlev = Total Skor / 20
+            <br>
+            <span class="prose-muted" style="font-family: var(--font-body); font-size: 0.85rem;">
+              Contoh: Total Skor 88,67 (SKH TW2) &divide; 20 = <strong>4,43</strong> &middot; Total Skor 91,83 (SKH Nov) &divide; 20 = <strong>4,59</strong>.
+            </span>
+          </div>
+
+          <div class="scale-list" aria-label="Skala Tingkat Kematangan Gudang">
+            <div class="scale-item">
+              <span class="mono-num">Level 1</span>
+              <span><strong>Initial / Ad-hoc</strong> &mdash; Pengelolaan reaktif tanpa standar baku</span>
+              <span class="mono-num" style="text-align: right;">Skor 0&ndash;20</span>
+            </div>
+            <div class="scale-item">
+              <span class="mono-num">Level 2</span>
+              <span><strong>Repeatable</strong> &mdash; Prosedur dasar berjalan parsial</span>
+              <span class="mono-num" style="text-align: right;">Skor 21&ndash;40</span>
+            </div>
+            <div class="scale-item">
+              <span class="mono-num">Level 3</span>
+              <span><strong>Defined</strong> &mdash; Terdokumentasi dan terstandar antar-unit</span>
+              <span class="mono-num" style="text-align: right;">Skor 41&ndash;60</span>
+            </div>
+            <div class="scale-item active-level">
+              <span class="mono-num">Level 4</span>
+              <span><strong>Managed &amp; Quantified</strong> &mdash; Terukur, disiplin K3L &amp; demarkasi</span>
+              <span class="mono-num" style="text-align: right;">Skor 61&ndash;80</span>
+            </div>
+            <div class="scale-item target-level">
+              <span class="mono-num">Level 5</span>
+              <span><strong>Optimized &amp; Digitalized</strong> &mdash; Kinerja puncak berkelanjutan (&gt;90 / &gt;4,50 target prima)</span>
+              <span class="mono-num" style="text-align: right;">Skor 81&ndash;100</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Embedded Interactive Matlev Formula Simulator -->
+        <div class="figure-card card-wrapper">
+          <h3 class="chart-title">Simulator Sensitivitas Skor Matlev SKH</h3>
+          <p class="chart-subtitle">Uji dampak perubahan tiap aspek terhadap Total Skor dan Nilai Matlev (Total / 20)</p>
+
+          <div class="control-row" role="group" aria-label="Preset skenario realisasi UP3 Sukoharjo">
+            <button type="button" class="btn" onclick="applySimPreset('tw2')">TW2 Jun (88,67)</button>
+            <button type="button" class="btn" onclick="applySimPreset('ags')">Puncak Ags (93,33)</button>
+            <button type="button" class="btn" onclick="applySimPreset('tw3')">Koreksi TW3 (86,33)</button>
+            <button type="button" class="btn is-active" id="btn-preset-nov" onclick="applySimPreset('nov')">Realisasi Nov (91,83)</button>
+            <button type="button" class="btn" onclick="applySimPreset('target')">Target Prima (96,00)</button>
+          </div>
+
+          <div class="aside-box" style="margin-bottom: var(--space-md);">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm);">
+              <div>
+                <span class="figure-label">Hasil Simulasi</span>
+                <div class="figure-value" id="sim-matlev-out">4,59</div>
+              </div>
+              <div style="text-align: right;">
+                <span class="figure-label">Total Skor</span>
+                <div class="figure-value" style="font-size: 1.75rem;" id="sim-score-out">91,83</div>
+              </div>
+              <div style="width: 100%; display: flex; justify-content: space-between; align-items: center; margin-top: var(--space-xs);">
+                <span class="badge badge-positive" id="sim-level-badge">Level 5 &middot; Optimized &amp; Digitalized (&gt; 4,50 Konsisten)</span>
+                <span class="mono-num" style="font-size: 0.8125rem; color: var(--on-surface-variant);" id="sim-gap-out">Celah ke 100: 8,17</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-grid">
+            <div class="slider-item">
+              <div class="slider-head">
+                <label class="slider-name" for="sim-range-tatakelola">Tata Kelola</label>
+                <span class="slider-weight">Bobot 30% (Maks 30,00)</span>
+              </div>
+              <div class="slider-controls">
+                <input type="range" id="sim-range-tatakelola" min="0" max="30" step="0.1" value="30" oninput="syncSimFromSlider('tatakelola', this.value)">
+                <input type="number" id="sim-num-tatakelola" class="num-input" min="0" max="30" step="0.1" value="30" aria-label="Nilai Tata Kelola" oninput="syncSimFromNumber('tatakelola', this.value)">
+              </div>
+            </div>
+
+            <div class="slider-item">
+              <div class="slider-head">
+                <label class="slider-name" for="sim-range-kinerja">Kinerja (ATTB, MRWI &amp; Putaran Stok)</label>
+                <span class="slider-weight">Bobot 30% (Maks 30,00)</span>
+              </div>
+              <div class="slider-controls">
+                <input type="range" id="sim-range-kinerja" min="0" max="30" step="0.1" value="22.5" oninput="syncSimFromSlider('kinerja', this.value)">
+                <input type="number" id="sim-num-kinerja" class="num-input" min="0" max="30" step="0.1" value="22.5" aria-label="Nilai Kinerja" oninput="syncSimFromNumber('kinerja', this.value)">
+              </div>
+            </div>
+
+            <div class="slider-item">
+              <div class="slider-head">
+                <label class="slider-name" for="sim-range-sdm">Sumber Daya Manusia (SDM)</label>
+                <span class="slider-weight">Bobot 10% (Maks 10,00)</span>
+              </div>
+              <div class="slider-controls">
+                <input type="range" id="sim-range-sdm" min="0" max="10" step="0.01" value="10" oninput="syncSimFromSlider('sdm', this.value)">
+                <input type="number" id="sim-num-sdm" class="num-input" min="0" max="10" step="0.01" value="10" aria-label="Nilai SDM" oninput="syncSimFromNumber('sdm', this.value)">
+              </div>
+            </div>
+
+            <div class="slider-item">
+              <div class="slider-head">
+                <label class="slider-name" for="sim-range-anggaran">Anggaran &amp; Keuangan</label>
+                <span class="slider-weight">Bobot 10% (Maks 10,00)</span>
+              </div>
+              <div class="slider-controls">
+                <input type="range" id="sim-range-anggaran" min="0" max="10" step="0.01" value="10" oninput="syncSimFromSlider('anggaran', this.value)">
+                <input type="number" id="sim-num-anggaran" class="num-input" min="0" max="10" step="0.01" value="10" aria-label="Nilai Anggaran" oninput="syncSimFromNumber('anggaran', this.value)">
+              </div>
+            </div>
+
+            <div class="slider-item">
+              <div class="slider-head">
+                <label class="slider-name" for="sim-range-infra">Infrastruktur Bangunan</label>
+                <span class="slider-weight">Bobot 10% (Maks 10,00)</span>
+              </div>
+              <div class="slider-controls">
+                <input type="range" id="sim-range-infra" min="0" max="10" step="0.01" value="10" oninput="syncSimFromSlider('infra', this.value)">
+                <input type="number" id="sim-num-infra" class="num-input" min="0" max="10" step="0.01" value="10" aria-label="Nilai Infrastruktur" oninput="syncSimFromNumber('infra', this.value)">
+              </div>
+            </div>
+
+            <div class="slider-item">
+              <div class="slider-head">
+                <label class="slider-name" for="sim-range-peralatan">Peralatan Penunjang Operasional</label>
+                <span class="slider-weight">Bobot 10% (Maks 10,00)</span>
+              </div>
+              <div class="slider-controls">
+                <input type="range" id="sim-range-peralatan" min="0" max="10" step="0.01" value="9.33" oninput="syncSimFromSlider('peralatan', this.value)">
+                <input type="number" id="sim-num-peralatan" class="num-input" min="0" max="10" step="0.01" value="9.33" aria-label="Nilai Peralatan" oninput="syncSimFromNumber('peralatan', this.value)">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: PETA REALISASI NASIONAL & UID JAWA TENGAH (TW2 2026) -->
+    <section id="sec-peta" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Bagian 02</span>
+          <span class="dossier-meta">Peta Benchmark Nasional &amp; Internal UID Jawa Tengah</span>
+        </div>
+        <span class="dossier-meta">Periode Pemetaan: TW2 2026</span>
+      </div>
+
+      <h2 class="section-title">UID Jawa Tengah unggul di papan atas nasional; Sukoharjo menempati peringkat lima internal</h2>
+      <p class="section-lead">
+        Secara nasional, UID Jawa Tengah berada pada klaster empat besar bersama DKI Jakarta dan Jawa Barat (4,34), jauh di atas rerata gabungan 4,18. Di tingkat regional TW2, UP3 Sukoharjo (4,43) melampaui rerata unit Jateng (4,39), namun masih tertinggal 0,07&ndash;0,14 poin dari empat unit teratas.
+      </p>
+
+      <div class="split-grid">
+        <!-- National Benchmark Chart -->
+        <div class="figure-card">
+          <h3 class="chart-title">Peringkat Maturity Level 23 UID/UIW Nasional (TW2 2026)</h3>
+          <p class="chart-subtitle">Garis putus-putus menandai Rerata Gabungan Nasional (4,18) &middot; Sorotan pada UID Jawa Tengah (4,34)</p>
+
+          <div class="control-row" role="group" aria-label="Filter tampilan unit nasional">
+            <button type="button" class="btn is-active" id="nat-filter-all" onclick="setNationalFilter('all')">Semua (23 Unit)</button>
+            <button type="button" class="btn" id="nat-filter-top" onclick="setNationalFilter('top10')">10 Besar</button>
+            <button type="button" class="btn" id="nat-filter-above" onclick="setNationalFilter('above')">Di Atas Rerata (&gt;4,18)</button>
+            <button type="button" class="btn" id="nat-filter-below" onclick="setNationalFilter('below')">Di Bawah Rerata (&le;4,18)</button>
+          </div>
+
+          <div class="chart-box-tall">
+            <canvas id="nationalChart" aria-label="Grafik perbandingan Maturity Level 23 UID dan UIW Nasional"></canvas>
+          </div>
+        </div>
+
+        <!-- UID Jawa Tengah Ranking Chart & Table -->
+        <div class="figure-card">
+          <h3 class="chart-title">Pemetaan Internal UID Jawa Tengah (TW2 2026)</h3>
+          <p class="chart-subtitle">13 Unit Pelaksana vs Rerata UID Jateng (4,39 / Skor 87,75) &amp; Ambang Level 5 Konsisten (4,50)</p>
+
+          <div class="chart-box" style="min-height: 300px; margin-bottom: var(--space-md);">
+            <canvas id="jatengChart" aria-label="Grafik pemeringkatan unit di UID Jawa Tengah periode TW2 2026"></canvas>
+          </div>
+
+          <div class="control-row" style="margin-bottom: var(--space-sm);">
+            <div class="field-group" style="flex: 1;">
+              <label class="field-label" for="jateng-search">Cari Unit UID Jateng</label>
+              <input type="text" id="jateng-search" class="text-input" placeholder="Ketik nama UP3 atau UP2D…" oninput="filterJatengTable(this.value)">
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table" aria-label="Tabel pemeringkatan Maturity Level unit UID Jawa Tengah TW2 2026">
+              <thead>
+                <tr>
+                  <th><button type="button" class="sort-btn" onclick="sortJatengTable('rank')">Rank &#8645;</button></th>
+                  <th><button type="button" class="sort-btn" onclick="sortJatengTable('unit')">Unit &#8645;</button></th>
+                  <th class="num"><button type="button" class="sort-btn" onclick="sortJatengTable('matlev')">Matlev &#8645;</button></th>
+                  <th class="num"><button type="button" class="sort-btn" onclick="sortJatengTable('score')">Est. Skor &#8645;</button></th>
+                  <th class="num"><button type="button" class="sort-btn" onclick="sortJatengTable('diff')">vs Rerata &#8645;</button></th>
+                </tr>
+              </thead>
+              <tbody id="jateng-table-body">
+              </tbody>
+            </table>
+          </div>
+
+          <div class="aside-box" style="margin-top: var(--space-md);">
+            <p class="aside-title">Catatan Rekonsiliasi Data</p>
+            <p class="prose-muted" style="margin: 0; font-size: 0.85rem;">
+              Pada rekapitulasi nasional TW2 2026, UID Jawa Tengah tercatat sebesar <strong>4,34</strong>, sedangkan pada pemetaan internal 13 unit pelaksana UID Jawa Tengah, rerata terbaca <strong>4,39 (skor 87,75)</strong>. Perbedaan 0,05 poin mencerminkan bobot konsolidasi dan waktu cut-off pelaporan antara tingkat unit induk dan agregasi korporat.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: ANALISIS KOMPREHENSIF REALISASI UP3 SUKOHARJO (SKH) -->
+    <section id="sec-skh" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Bagian 03</span>
+          <span class="dossier-meta">Evaluasi Mendalam UP3 Sukoharjo (SKH)</span>
+        </div>
+        <span class="dossier-meta">Lintasan Bulanan &amp; Triwulanan Jan&ndash;Nov 2026</span>
+      </div>
+
+      <h2 class="section-title">Dari puncak 93,33 di Agustus, skor SKH terkoreksi tajam di TW3 sebelum pulih pada November</h2>
+      <p class="section-lead">
+        Sepanjang 2026, UP3 Sukoharjo berhasil menembus batas 90 pada Juli&ndash;Agustus dan November. Namun penurunan tujuh poin pada September&ndash;Oktober menyingkap kerentanan struktural pada aspek Kinerja (bobot 30%), sementara empat aspek lainnya sudah mendekati atau mencapai skor penuh.
+      </p>
+
+      <div class="figure-card" style="margin-bottom: var(--space-lg);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <h3 class="chart-title">Lintasan Realisasi UP3 Sukoharjo (Januari &ndash; November 2026)</h3>
+            <p class="chart-subtitle" style="margin-bottom: 0;">Menampilkan transisi Level 4 menuju Level 5 dan zona target konsisten (&gt; 90 skor / &gt; 4,50 Matlev)</p>
+          </div>
+          <div class="control-row" style="margin-bottom: 0;" role="group" aria-label="Pilih satuan grafik tren SKH">
+            <button type="button" class="btn is-active" id="skh-mode-score" onclick="setSkhChartMode('score')">Skala Skor (0&ndash;100)</button>
+            <button type="button" class="btn" id="skh-mode-matlev" onclick="setSkhChartMode('matlev')">Skala Matlev (0&ndash;5,00)</button>
+          </div>
+        </div>
+
+        <div class="chart-box" style="min-height: 360px;">
+          <canvas id="skhTrendChart" aria-label="Grafik tren bulanan dan triwulanan realisasi UP3 Sukoharjo tahun 2026"></canvas>
+        </div>
+
+        <div class="card-grid-3" style="margin-top: var(--space-lg);">
+          <div class="aside-box">
+            <span class="badge badge-slate">Fase 1 &middot; Jan&ndash;Jun (TW1&ndash;TW2)</span>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: 0.9rem;">
+              Dimulai dari <strong>80,07 (4,00)</strong> di Januari dan sempat tertahan di TW1 <strong>80,40 (4,02)</strong>, lalu naik konsisten hingga <strong>88,67 (4,43)</strong> pada TW2 seiring pembenahan infrastruktur dari 8,0 menjadi 9,33.
+            </p>
+          </div>
+          <div class="aside-box">
+            <span class="badge badge-error">Fase 2 &middot; Jul&ndash;Okt (Puncak &amp; Koreksi)</span>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: 0.9rem;">
+              Melonjak ke <strong>91,67 (4,58)</strong> di Juli dan mencapai rekor <strong>93,33 (4,67)</strong> pada Agustus. Namun pada TW3/September anjlok 7,00 poin ke <strong>86,33 (4,32)</strong> dan stagnan di Oktober akibat merosotnya skor Kinerja ke 18/30.
+            </p>
+          </div>
+          <div class="aside-box">
+            <span class="badge badge-positive">Fase 3 &middot; November (Pemulihan)</span>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: 0.9rem;">
+              Pulih kuat ke <strong>91,83 (4,59)</strong> (+5,50 poin). Didorong tercapainya skor penuh <strong>10/10</strong> pada Anggaran serta pulihnya aspek Kinerja dari 18,0 menjadi <strong>22,5/30</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="split-grid-reverse">
+        <!-- 6-Aspect Radar/Bar Profile -->
+        <div class="figure-card">
+          <h3 class="chart-title">Profil Capaian 6 Aspek SKH (% dari Maksimal)</h3>
+          <p class="chart-subtitle">Bandingkan periode kunci untuk melihat aspek mana yang sudah jenuh (100%) dan mana yang masih berisiko</p>
+
+          <div class="control-row" role="group" aria-label="Pilih periode perbandingan aspek SKH">
+            <button type="button" class="btn is-active" id="aspect-btn-all" onclick="setAspectFocus('all')">TW2 vs TW3 vs Nov</button>
+            <button type="button" class="btn" id="aspect-btn-nov" onclick="setAspectFocus('nov')">Fokus Gap Nov 2026</button>
+          </div>
+
+          <div class="chart-box-radar">
+            <canvas id="skhAspectChart" aria-label="Grafik perbandingan persentase capaian enam aspek UP3 Sukoharjo"></canvas>
+          </div>
+        </div>
+
+        <!-- Detailed Aspect Breakdown Table -->
+        <div class="figure-card">
+          <h3 class="chart-title">Bedah Rincian Skor per Aspek (TW2, TW3, Nov 2026)</h3>
+          <p class="chart-subtitle">Membedah kontribusi matematis setiap aspek terhadap skor akhir UP3 Sukoharjo</p>
+
+          <div class="table-scroll">
+            <table class="data-table" aria-label="Tabel rincian skor enam aspek UP3 Sukoharjo">
+              <thead>
+                <tr>
+                  <th>Aspek Penilaian</th>
+                  <th class="num">Maks</th>
+                  <th class="num">TW2</th>
+                  <th class="num">TW3</th>
+                  <th class="num">Nov 2026</th>
+                  <th class="num">Gap Nov</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Tata Kelola</strong></td>
+                  <td class="num">30,00</td>
+                  <td class="num">30,00</td>
+                  <td class="num">30,00</td>
+                  <td class="num">30,00</td>
+                  <td class="num"><span class="badge badge-positive">0,00</span></td>
+                </tr>
+                <tr>
+                  <td><strong>SDM</strong></td>
+                  <td class="num">10,00</td>
+                  <td class="num">10,00</td>
+                  <td class="num">10,00</td>
+                  <td class="num">10,00</td>
+                  <td class="num"><span class="badge badge-positive">0,00</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Infrastruktur</strong><br><span style="font-size: 0.78rem; color: var(--on-surface-variant);">Naik dari 8,00 di awal 2026</span></td>
+                  <td class="num">10,00</td>
+                  <td class="num">9,33</td>
+                  <td class="num">10,00</td>
+                  <td class="num">10,00</td>
+                  <td class="num"><span class="badge badge-positive">0,00</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Peralatan Penunjang</strong></td>
+                  <td class="num">10,00</td>
+                  <td class="num">9,33</td>
+                  <td class="num">9,33</td>
+                  <td class="num">9,33</td>
+                  <td class="num"><span class="badge badge-slate">-0,67</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Anggaran &amp; Keuangan</strong><br><span style="font-size: 0.78rem; color: var(--on-surface-variant);">Lag Sem I; akselerasi Sem II</span></td>
+                  <td class="num">10,00</td>
+                  <td class="num">6,01*</td>
+                  <td class="num">9,00*</td>
+                  <td class="num">10,00</td>
+                  <td class="num"><span class="badge badge-positive">0,00</span></td>
+                </tr>
+                <tr class="row-highlight">
+                  <td><strong>Kinerja (ATTB &amp; MRWI)</strong></td>
+                  <td class="num">30,00</td>
+                  <td class="num">24,00</td>
+                  <td class="num">18,00</td>
+                  <td class="num">22,50</td>
+                  <td class="num"><span class="badge badge-warning">-7,50</span></td>
+                </tr>
+                <tr class="row-avg">
+                  <td><strong>TOTAL SKOR / MATLEV</strong></td>
+                  <td class="num">100,00</td>
+                  <td class="num">88,67 (4,43)</td>
+                  <td class="num">86,33 (4,32)</td>
+                  <td class="num">91,83 (4,59)</td>
+                  <td class="num">-8,17</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="prose-muted" style="margin-top: var(--space-sm); margin-bottom: 0; font-size: 0.8125rem;">
+            *Catatan: Nilai Anggaran pada TW2 (6,01) dan TW3 (9,00) merupakan residual matematis yang terkonfirmasi dari total skor realisasi masing-masing periode (88,67 dan 86,33) dikurangi lima aspek lain yang dilaporkan eksplisit.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: INSIGHT KRITIS, ZONASI SPLN & REKOMENDASI STRATEGIS -->
+    <section id="sec-kritis" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Bagian 04</span>
+          <span class="dossier-meta">Temuan Kritis, Kepatuhan SPLN U2.011-2: 2026 &amp; Peta Jalan</span>
+        </div>
+        <span class="dossier-meta">Target: Konsisten Level 5 (&gt; 90 Skor / &gt; 4,50 Matlev)</span>
+      </div>
+
+      <h2 class="section-title">Tiga akar masalah yang harus dikunci agar UP3 Sukoharjo stabil di atas skor 90</h2>
+      <p class="section-lead">
+        Karena empat aspek (Tata Kelola, SDM, Infrastruktur, dan Anggaran per November) telah menyentuh plafon maksimal 100%, ruang peningkatan dan sumber risiko UP3 Sukoharjo kini terkonsentrasi pada pengendalian inventaris, ritme anggaran Semester I, dan disiplin fisik lapangan.
+      </p>
+
+      <div class="card-grid-3" style="margin-bottom: var(--space-xl);">
+        <article class="figure-card">
+          <span class="index-num">01 &middot; AKAR VOLATILITAS</span>
+          <h3 class="card-heading">Keterlambatan Penghapusan ATTB &amp; Slow Moving / MRWI</h3>
+          <p class="prose" style="font-size: 0.9375rem;">
+            Penurunan tajam dari 93,33 (Agustus) ke 86,33 (TW3/September) berpusat pada anjloknya aspek Kinerja dari 24,0 ke 18,0 (dari 30 poin). Penumpukan Aset Tetap Tidak Beroperasi (ATTB) dan lambatnya penyelesaian material <em>slow moving</em> maupun MRWI langsung memukul efisiensi putaran gudang.
+          </p>
+          <span class="badge badge-error">Dampak: &minus;6,00 s.d. &minus;7,50 poin skor</span>
+        </article>
+
+        <article class="figure-card">
+          <span class="index-num">02 &middot; DISPARITAS SERAPAN</span>
+          <h3 class="card-heading">Lag Realisasi Anggaran pada Semester I</h3>
+          <p class="prose" style="font-size: 0.9375rem;">
+            Pola serapan anggaran pengelolaan gudang tertahan di paruh pertama tahun sebelum akhirnya dipacu hingga mencapai skor sempurna 10/10 pada November. Penumpukan eksekusi di akhir tahun berisiko menunda pemeliharaan peralatan angkat/angkut dan pembaruan fasilitas K3L di awal tahun.
+          </p>
+          <span class="badge badge-warning">Solusi: Front-loading RAB TW1&ndash;TW2</span>
+        </article>
+
+        <article class="figure-card">
+          <span class="index-num">03 &middot; DISIPLIN FISIK SPLN</span>
+          <h3 class="card-heading">Konsistensi Demarkasi, K3L &amp; 5 Status Retur</h3>
+          <p class="prose" style="font-size: 0.9375rem;">
+            Skor Tata Kelola 30/30 menuntut pembuktian harian di lantai gudang: kejelasan garis demarkasi jalur <em>forklift</em> dan pejalan kaki, kesiapan APAR serta <em>Spill Kit</em>, serta ketertiban pemisahan label warna untuk lima status material retur (B, S, G, P, H).
+          </p>
+          <span class="badge badge-positive">Celah Peralatan: 0,67 poin ke 10/10</span>
+        </article>
+      </div>
+
+      <!-- Interactive SPLN U2.011-2: 2026 Zoning & 5-Status Material Explorer -->
+      <div class="figure-card" style="margin-bottom: var(--space-xl);">
+        <h3 class="chart-title">Eksplorasi Tata Letak &amp; Demarkasi 5 Status Material (SPLN U2.011-2: 2026)</h3>
+        <p class="chart-subtitle">
+          Klik salah satu dari 7 zona berurutan dari pintu gudang (Pasal 9.1) untuk memeriksa standar status material (Tabel 5) dan jenis gudang yang diwajibkan
+        </p>
+
+        <div class="warehouse-map" role="group" aria-label="Skema zona gudang berdasarkan jarak dari pintu masuk">
+          <button type="button" class="wh-zone" id="zone-btn-out" onclick="selectWarehouseZone('out')">
+            <span class="mono-num" style="font-size: 0.75rem; color: var(--secondary);">ZONA 01 &middot; PINTU</span>
+            <strong>Area Pengeluaran</strong>
+            <span class="badge badge-slate">Jarak Terdekat</span>
+          </button>
+
+          <button type="button" class="wh-zone" id="zone-btn-in" onclick="selectWarehouseZone('in')">
+            <span class="mono-num" style="font-size: 0.75rem; color: var(--secondary);">ZONA 02</span>
+            <strong>Area Penerimaan</strong>
+            <span class="badge badge-slate">Terima &middot; Karantina &middot; Tolak</span>
+          </button>
+
+          <button type="button" class="wh-zone is-selected" id="zone-btn-B" onclick="selectWarehouseZone('B')">
+            <span class="mono-num" style="font-size: 0.75rem; color: var(--positive);">STATUS [B]</span>
+            <strong>Material Baru</strong>
+            <span class="badge badge-positive">K1 Normal / Fast Moving</span>
+          </button>
+
+          <button type="button" class="wh-zone" id="zone-btn-S" onclick="selectWarehouseZone('S')">
+            <span class="mono-num" style="font-size: 0.75rem; color: var(--secondary);">STATUS [S]</span>
+            <strong>Material Standby</strong>
+            <span class="badge badge-slate">Siap Operasi / K6</span>
+          </button>
+
+          <button type="button" class="wh-zone" id="zone-btn-G" onclick="selectWarehouseZone('G')">
+            <span class="mono-num" style="font-size: 0.75rem; color: var(--tertiary);">STATUS [G]</span>
+            <strong>Material Garansi</strong>
+            <span class="badge badge-warning">Klaim Pabrikan</span>
+          </button>
+
+          <button type="button" class="wh-zone" id="zone-btn-P" onclick="selectWarehouseZone('P')">
+            <span class="mono-num" style="font-size: 0.75rem; color: var(--tertiary);">STATUS [P]</span>
+            <strong>Material Perbaikan</strong>
+            <span class="badge badge-warning">K3 / K7 Retrofit</span>
+          </button>
+
+          <button type="button" class="wh-zone" id="zone-btn-H" onclick="selectWarehouseZone('H')">
+            <span class="mono-num" style="font-size: 0.75rem; color: var(--error);">STATUS [H]</span>
+            <strong>Usul Hapus (ATTB)</strong>
+            <span class="badge badge-error">K5 / K8 &middot; Terjauh</span>
+          </button>
+
+          <div class="wh-corridor">
+            <div class="corridor-lane lane-forklift">
+              <span>Jalur Forklift &amp; Parkir Alat Angkat/Angkut</span>
+              <span>Demarkasi Garis Lantai &middot; Bebas Hambatan</span>
+            </div>
+            <div class="corridor-lane lane-pedestrian">
+              <span>Jalur Pejalan Kaki (Pedestrian)</span>
+              <span>APAR &amp; Spill Kit Terpasang</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="aside-box" id="zone-detail-panel">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Strategic Action Roadmap & Readiness Simulator -->
+      <div class="figure-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <h3 class="chart-title">Peta Jalan Strategis UP3 Sukoharjo Menuju Level 5 Stabil (&gt; 90 Skor)</h3>
+            <p class="chart-subtitle" style="margin-bottom: 0;">Simulasikan dampak eksekusi program prioritas terhadap proyeksi skor UP3 Sukoharjo dari basis November (91,83)</p>
+          </div>
+          <div class="aside-box" style="padding: var(--space-sm) var(--space-md); border-radius: var(--rounded);">
+            <span class="figure-label">Proyeksi Skor Pasca-Aksi:</span>
+            <strong class="mono-num" style="font-size: 1.25rem; margin-left: var(--space-xs);" id="roadmap-proj-score">91,83</strong>
+            <span class="mono-num" style="color: var(--secondary); margin-left: var(--space-xs);" id="roadmap-proj-matlev">(Matlev 4,59)</span>
+          </div>
+        </div>
+
+        <div style="display: grid; gap: var(--space-sm);" id="roadmap-list">
+          <label class="action-item">
+            <input type="checkbox" class="action-check" onchange="updateRoadmapProjection()" data-points="3.50">
+            <div>
+              <strong class="action-title">Akselerasi Penghapusan ATTB &amp; Rekonsiliasi K5/K8 Bulanan</strong>
+              <p class="prose-muted" style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem;">
+                Membentuk satgas rekonsiliasi aset tidak beroperasi (SPLN U2.010: 2025) dan memisahkan fisik status [H] ke zona terjauh/gudang terbuka agar tidak menurunkan rasio produktivitas gudang.
+              </p>
+            </div>
+            <span class="badge badge-positive">+3,50 poin Kinerja</span>
+          </label>
+
+          <label class="action-item">
+            <input type="checkbox" class="action-check" onchange="updateRoadmapProjection()" data-points="2.50">
+            <div>
+              <strong class="action-title">Program Penyelesaian Material Slow Moving &amp; Bursa MRWI (K4/K6)</strong>
+              <p class="prose-muted" style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem;">
+                Penataan ulang rak berdasarkan kecepatan putar (Layanan 1 Fase &rarr; 3 Fase &rarr; TR &rarr; Gardu &rarr; TM sesuai Gambar 19) dan bursa aktif antar-UP3 UID Jateng untuk material berlebih.
+              </p>
+            </div>
+            <span class="badge badge-positive">+2,50 poin Kinerja</span>
+          </label>
+
+          <label class="action-item">
+            <input type="checkbox" class="action-check" onchange="updateRoadmapProjection()" data-points="0.67">
+            <div>
+              <strong class="action-title">Penutupan Celah Peralatan Penunjang Operasional &amp; Tanggap Darurat</strong>
+              <p class="prose-muted" style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem;">
+                Melengkapi sisa deviasi 0,67 poin pada kalibrasi alat angkat/angkut, ketersediaan Spill Kit limbah B3, dan inspeksi berkala APAR sesuai Tabel 2 SPLN U2.011-2: 2026.
+              </p>
+            </div>
+            <span class="badge badge-slate">+0,67 poin Peralatan</span>
+          </label>
+
+          <label class="action-item">
+            <input type="checkbox" class="action-check" onchange="updateRoadmapProjection()" data-points="0">
+            <div>
+              <strong class="action-title">Front-Loading Realisasi Anggaran TW1&ndash;TW2 &amp; Audit Mingguan Demarkasi 5 Status</strong>
+              <p class="prose-muted" style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem;">
+                Mengunci kontrak pemeliharaan fasilitas sejak TW1 untuk mencegah lag Semester I, serta checklist digital mingguan atas ketajaman garis lantai, rantai warna, dan papan nama status B/S/G/P/H.
+              </p>
+            </div>
+            <span class="badge badge-warning">Menjaga 10/10 &amp; 30/30</span>
+          </label>
+        </div>
+
+        <div class="control-row" style="margin-top: var(--space-md); margin-bottom: 0; justify-content: flex-end;">
+          <button type="button" class="btn" onclick="resetRoadmapChecks()">Atur Ulang Simulasi Aksi</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCES NOTE -->
+    <footer style="border-top: var(--section-rule); padding-top: var(--space-md);">
+      <div class="dossier-meta" style="margin-bottom: var(--space-xs);">Sumber Data &amp; Referensi Normatif</div>
+      <p class="prose-muted" style="font-size: 0.875rem; margin: 0;">
+        Disusun berdasarkan standar SPLN U2.011-2: 2026 (Pedoman Desain dan Tata Letak Gudang &ndash; Bagian 2: Gudang Distribusi), rujukan klasifikasi status persediaan akuntansi Lampiran E (Perdir PLN No. 687.K/DIR/2010), dataset pemetaan Maturity Level Nasional 23 UID/UIW TW2 2026, pemeringkatan internal 13 unit UID Jawa Tengah TW2 2026, serta laporan realisasi bulanan dan triwulanan UP3 Sukoharjo periode Januari&ndash;November 2026.
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    // Read CSS custom properties so Chart.js strictly uses style tokens
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    const TOKENS = {
+      data1: getCssToken('--data-1') || `#1f4e5f`,
+      data2: getCssToken('--data-2') || `#d99000`,
+      data3: getCssToken('--data-3') || `#2b6e52`,
+      data4: getCssToken('--data-4') || `#b84a39`,
+      context: getCssToken('--data-context') || `#c4bfb2`,
+      ink: getCssToken('--on-surface') || `#17181a`,
+      muted: getCssToken('--on-surface-variant') || `#56585c`,
+      grid: getCssToken('--outline-variant') || `#dedad0`,
+      gold: getCssToken('--primary-container') || `#f2b705`,
+      fontBody: getCssToken('--font-body') || `sans-serif`,
+      fontLabel: getCssToken('--font-label') || `monospace`
+    };
+
+    // ==============================
+    // 1. SIMULATOR & WEIGHTS CHART
+    // ==============================
+    const SIM_PRESETS = {
+      tw2: { tatakelola: 30, kinerja: 24, sdm: 10, anggaran: 6.01, infra: 9.33, peralatan: 9.33, btnIndex: 0 },
+      ags: { tatakelola: 30, kinerja: 25, sdm: 10, anggaran: 9.00, infra: 10, peralatan: 9.33, btnIndex: 1 },
+      tw3: { tatakelola: 30, kinerja: 18, sdm: 10, anggaran: 9.00, infra: 10, peralatan: 9.33, btnIndex: 2 },
+      nov: { tatakelola: 30, kinerja: 22.5, sdm: 10, anggaran: 10, infra: 10, peralatan: 9.33, btnIndex: 3 },
+      target: { tatakelola: 30, kinerja: 26.0, sdm: 10, anggaran: 10, infra: 10, peralatan: 10, btnIndex: 4 }
+    };
+
+    const SIM_KEYS = [`tatakelola`, `kinerja`, `sdm`, `anggaran`, `infra`, `peralatan`];
+
+    function updateSimulatorCalculations() {
+      let total = 0;
+      SIM_KEYS.forEach(function(k) {
+        const el = document.getElementById(`sim-num-` + k);
+        if (el) {
+          const val = parseFloat(el.value);
+          if (!isNaN(val)) total += val;
+        }
+      });
+      if (total > 100) total = 100;
+      if (total < 0) total = 0;
+
+      const matlev = total / 20;
+      const matlevEl = document.getElementById(`sim-matlev-out`);
+      const scoreEl = document.getElementById(`sim-score-out`);
+      const badgeEl = document.getElementById(`sim-level-badge`);
+      const gapEl = document.getElementById(`sim-gap-out`);
+
+      if (matlevEl) matlevEl.textContent = matlev.toFixed(2).replace(`.`, `,`);
+      if (scoreEl) scoreEl.textContent = total.toFixed(2).replace(`.`, `,`);
+      if (gapEl) gapEl.textContent = `Celah ke 100: ` + (100 - total).toFixed(2).replace(`.`, `,`);
+
+      if (badgeEl) {
+        badgeEl.className = `badge`;
+        if (total > 90) {
+          badgeEl.classList.add(`badge-positive`);
+          badgeEl.textContent = `Level 5 \u00b7 Optimized & Digitalized (> 4,50 Konsisten)`;
+        } else if (total >= 81) {
+          badgeEl.classList.add(`badge-slate`);
+          badgeEl.textContent = `Level 5 \u00b7 Optimized (Di bawah zona prima > 90)`;
+        } else if (total >= 61) {
+          badgeEl.classList.add(`badge-warning`);
+          badgeEl.textContent = `Level 4 \u00b7 Managed & Quantified (61\u201380)`;
+        } else {
+          badgeEl.classList.add(`badge-error`);
+          badgeEl.textContent = `Level 1\u20133 \u00b7 Di bawah ambang Managed (< 61)`;
+        }
+      }
+    }
+
+    function syncSimFromSlider(key, val) {
+      const numEl = document.getElementById(`sim-num-` + key);
+      if (numEl) numEl.value = val;
+      clearPresetActiveState();
+      updateSimulatorCalculations();
+    }
+
+    function syncSimFromNumber(key, val) {
+      const sliderEl = document.getElementById(`sim-range-` + key);
+      const numEl = document.getElementById(`sim-num-` + key);
+      let parsed = parseFloat(val);
+      const maxVal = (key === `tatakelola` || key === `kinerja`) ? 30 : 10;
+      if (isNaN(parsed)) parsed = 0;
+      if (parsed < 0) parsed = 0;
+      if (parsed > maxVal) {
+        parsed = maxVal;
+        if (numEl) numEl.value = maxVal;
+      }
+      if (sliderEl) sliderEl.value = parsed;
+      clearPresetActiveState();
+      updateSimulatorCalculations();
+    }
+
+    function clearPresetActiveState() {
+      const group = document.querySelectorAll(`[aria-label="Preset skenario realisasi UP3 Sukoharjo"] .btn`);
+      group.forEach(function(b) { b.classList.remove(`is-active`); });
+    }
+
+    function applySimPreset(presetKey) {
+      const p = SIM_PRESETS[presetKey];
+      if (!p) return;
+      SIM_KEYS.forEach(function(k) {
+        const s = document.getElementById(`sim-range-` + k);
+        const n = document.getElementById(`sim-num-` + k);
+        if (s) s.value = p[k];
+        if (n) n.value = p[k];
+      });
+      const btns = document.querySelectorAll(`[aria-label="Preset skenario realisasi UP3 Sukoharjo"] .btn`);
+      btns.forEach(function(b, idx) {
+        b.classList.toggle(`is-active`, idx === p.btnIndex);
+      });
+      updateSimulatorCalculations();
+    }
+
+    function initWeightsChart() {
+      const canvas = document.getElementById(`weightsChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+      new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: [`Tata Kelola`, `Kinerja`, `SDM`, `Anggaran & Keuangan`, `Infrastruktur`, `Peralatan Penunjang`],
+          datasets: [{
+            label: `Bobot Penilaian (%)`,
+            data: [30, 30, 10, 10, 10, 10],
+            backgroundColor: [TOKENS.data1, TOKENS.data2, TOKENS.data3, TOKENS.data3, TOKENS.data3, TOKENS.data3],
+            borderRadius: 2
+          }]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) { return ` Bobot: ` + ctx.raw + `% (Maksimal ` + ctx.raw + ` poin)`; }
+              }
+            }
+          },
+          scales: {
+            x: {
+              min: 0,
+              max: 35,
+              grid: { color: TOKENS.grid },
+              ticks: {
+                font: { family: TOKENS.fontLabel, size: 11 },
+                color: TOKENS.muted,
+                callback: function(v) { return v + `%`; }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                font: { family: TOKENS.fontBody, size: 12, weight: `600` },
+                color: TOKENS.ink
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // ==============================
+    // 2. NATIONAL & JATENG DATA
+    // ==============================
+    const NATIONAL_DATA = [
+      { unit: `UID Banten`, val: 4.51 },
+      { unit: `UID Jawa Timur`, val: 4.47 },
+      { unit: `UID Bali`, val: 4.37 },
+      { unit: `UID Jakarta Raya`, val: 4.34 },
+      { unit: `UID Jawa Tengah`, val: 4.34 },
+      { unit: `UID Jawa Barat`, val: 4.34 },
+      { unit: `UID Sumbar`, val: 4.30 },
+      { unit: `UID Sumut`, val: 4.29 },
+      { unit: `UID Kalselteng`, val: 4.22 },
+      { unit: `UIW Maluku & Malut`, val: 4.18 },
+      { unit: `UID Kalbar`, val: 4.17 },
+      { unit: `UID Kaltimra`, val: 4.15 },
+      { unit: `UID Lampung`, val: 4.15 },
+      { unit: `UID Riau & Kepri`, val: 4.15 },
+      { unit: `UID Aceh`, val: 4.11 },
+      { unit: `UID Suluttenggo`, val: 4.04 },
+      { unit: `UID Sulselrabar`, val: 4.03 },
+      { unit: `UIW Bangka Belitung`, val: 4.02 },
+      { unit: `UIW NTB`, val: 4.02 },
+      { unit: `UID Yogyakarta`, val: 4.01 },
+      { unit: `UIW NTT`, val: 4.01 },
+      { unit: `UID S2JB`, val: 4.00 },
+      { unit: `UIW Papua & Papua Barat`, val: 4.00 }
+    ];
+    const NATIONAL_AVG = 4.18;
+    let nationalChartInstance = null;
+
+    function renderNationalChart(mode) {
+      const canvas = document.getElementById(`nationalChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      let filtered = NATIONAL_DATA.slice();
+      if (mode === `top10`) filtered = NATIONAL_DATA.slice(0, 10);
+      else if (mode === `above`) filtered = NATIONAL_DATA.filter(function(d) { return d.val > NATIONAL_AVG; });
+      else if (mode === `below`) filtered = NATIONAL_DATA.filter(function(d) { return d.val <= NATIONAL_AVG; });
+
+      const labels = filtered.map(function(d) { return d.unit; });
+      const values = filtered.map(function(d) { return d.val; });
+      const avgLine = filtered.map(function() { return NATIONAL_AVG; });
+      const colors = filtered.map(function(d) {
+        if (d.unit === `UID Jawa Tengah`) return TOKENS.data2;
+        if (d.val > NATIONAL_AVG) return TOKENS.data1;
+        return TOKENS.context;
+      });
+
+      if (nationalChartInstance) {
+        nationalChartInstance.destroy();
+      }
+
+      nationalChartInstance = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `Matlev TW2 2026`,
+              data: values,
+              backgroundColor: colors,
+              borderRadius: 2,
+              order: 2
+            },
+            {
+              label: `Gabungan Nasional (4,18)`,
+              data: avgLine,
+              type: `line`,
+              borderColor: TOKENS.data4,
+              borderDash: [5, 4],
+              borderWidth: 2,
+              pointRadius: 0,
+              fill: false,
+              order: 1
+            }
+          ]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: `top`,
+              labels: {
+                font: { family: TOKENS.fontLabel, size: 11 },
+                color: TOKENS.ink
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return ` ` + ctx.dataset.label + `: ` + ctx.raw.toFixed(2).replace(`.`, `,`);
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              min: 3.90,
+              max: 4.60,
+              grid: { color: TOKENS.grid },
+              ticks: {
+                font: { family: TOKENS.fontLabel, size: 11 },
+                color: TOKENS.muted,
+                callback: function(v) { return v.toFixed(2).replace(`.`, `,`); }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                font: { family: TOKENS.fontBody, size: 11 },
+                color: TOKENS.ink
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function setNationalFilter(mode) {
+      const ids = {
+        all: `nat-filter-all`,
+        top10: `nat-filter-top`,
+        above: `nat-filter-above`,
+        below: `nat-filter-below`
+      };
+      Object.keys(ids).forEach(function(k) {
+        const el = document.getElementById(ids[k]);
+        if (el) el.classList.toggle(`is-active`, k === mode);
+      });
+      renderNationalChart(mode);
+    }
+
+    // UID Jateng Data
+    const JATENG_AVG = 4.39;
+    const JATENG_DATA = [
+      { rank: 1, unit: `UP2D JT`, matlev: 4.57, score: 91.40, diff: 0.18 },
+      { rank: 2, unit: `UP3 Cilacap`, matlev: 4.54, score: 90.80, diff: 0.15 },
+      { rank: 3, unit: `UP3 Purwokerto`, matlev: 4.50, score: 90.00, diff: 0.11 },
+      { rank: 4, unit: `UP3 Magelang`, matlev: 4.45, score: 89.00, diff: 0.06 },
+      { rank: 5, unit: `UP3 Sukoharjo (SKH)`, matlev: 4.43, score: 88.67, diff: 0.04, isSkh: true },
+      { rank: 6, unit: `UP3 Kudus`, matlev: 4.42, score: 88.40, diff: 0.03 },
+      { rank: 7, unit: `UP3 Semarang`, matlev: 4.35, score: 87.00, diff: -0.04 },
+      { rank: 8, unit: `UP3 Klaten`, matlev: 4.34, score: 86.80, diff: -0.05 },
+      { rank: 9, unit: `UP3 Grobogan`, matlev: 4.32, score: 86.40, diff: -0.07 },
+      { rank: 10, unit: `UP3 Salatiga`, matlev: 4.31, score: 86.20, diff: -0.08 },
+      { rank: 11, unit: `UP3 Surakarta`, matlev: 4.30, score: 86.00, diff: -0.09 },
+      { rank: 12, unit: `UP3 Tegal`, matlev: 4.29, score: 85.80, diff: -0.10 },
+      { rank: 13, unit: `UP3 Pekalongan`, matlev: 4.22, score: 84.40, diff: -0.17 }
+    ];
+
+    let jatengSortCol = `rank`;
+    let jatengSortAsc = true;
+    let jatengSearchQuery = ``;
+
+    function initJatengChart() {
+      const canvas = document.getElementById(`jatengChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const labels = JATENG_DATA.map(function(d) { return d.unit.replace(` (SKH)`, ``); });
+      const vals = JATENG_DATA.map(function(d) { return d.matlev; });
+      const colors = JATENG_DATA.map(function(d) {
+        if (d.isSkh) return TOKENS.data2;
+        if (d.matlev >= JATENG_AVG) return TOKENS.data1;
+        return TOKENS.context;
+      });
+
+      new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `Matlev Unit TW2`,
+              data: vals,
+              backgroundColor: colors,
+              borderRadius: 2,
+              order: 2
+            },
+            {
+              label: `Rerata UID Jateng (4,39)`,
+              data: JATENG_DATA.map(function() { return JATENG_AVG; }),
+              type: `line`,
+              borderColor: TOKENS.data3,
+              borderDash: [4, 4],
+              borderWidth: 2,
+              pointRadius: 0,
+              order: 1
+            },
+            {
+              label: `Target Konsisten (4,50)`,
+              data: JATENG_DATA.map(function() { return 4.50; }),
+              type: `line`,
+              borderColor: TOKENS.data4,
+              borderDash: [2, 3],
+              borderWidth: 1.5,
+              pointRadius: 0,
+              order: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: `top`,
+              labels: { font: { family: TOKENS.fontLabel, size: 10 }, color: TOKENS.ink }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return ` ` + ctx.dataset.label + `: ` + ctx.raw.toFixed(2).replace(`.`, `,`);
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              min: 4.10,
+              max: 4.65,
+              grid: { color: TOKENS.grid },
+              ticks: {
+                font: { family: TOKENS.fontLabel, size: 10 },
+                color: TOKENS.muted,
+                callback: function(v) { return v.toFixed(2).replace(`.`, `,`); }
+              }
+            },
+            x: {
+              grid: { display: false },
+              ticks: {
+                font: { family: TOKENS.fontBody, size: 10 },
+                color: TOKENS.ink,
+                maxRotation: 45,
+                minRotation: 30
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderJatengTable() {
+      const tbody = document.getElementById(`jateng-table-body`);
+      if (!tbody) return;
+
+      const q = jatengSearchQuery.toLowerCase();
+      let rows = JATENG_DATA.filter(function(d) {
+        return d.unit.toLowerCase().indexOf(q) !== -1;
+      });
+
+      rows.sort(function(a, b) {
+        const va = a[jatengSortCol];
+        const vb = b[jatengSortCol];
+        if (typeof va === `string`) {
+          return jatengSortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+        }
+        return jatengSortAsc ? va - vb : vb - va;
+      });
+
+      if (rows.length === 0) {
+        const safeQ = jatengSearchQuery.replace(/&/g, `&amp;`).replace(/</g, `&lt;`).replace(/>/g, `&gt;`);
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color: var(--on-surface-variant);">Tidak ada unit yang cocok dengan pencarian "` + safeQ + `".</td></tr>`;
+        return;
+      }
+
+      const html = rows.map(function(d) {
+        const rowClass = d.isSkh ? ` class="row-highlight"` : ``;
+        const diffSign = d.diff >= 0 ? `+` : ``;
+        const diffBadge = d.diff >= 0 ? `badge-positive` : `badge-slate`;
+        const scoreNote = d.isSkh ? d.score.toFixed(2).replace(`.`, `,`) : `~` + d.score.toFixed(2).replace(`.`, `,`);
+        return `<tr` + rowClass + `>` +
+          `<td class="mono-num">#` + d.rank + `</td>` +
+          `<td>` + d.unit + `</td>` +
+          `<td class="num">` + d.matlev.toFixed(2).replace(`.`, `,`) + `</td>` +
+          `<td class="num">` + scoreNote + `</td>` +
+          `<td class="num"><span class="badge ` + diffBadge + `">` + diffSign + d.diff.toFixed(2).replace(`.`, `,`) + `</span></td>` +
+        `</tr>`;
+      }).join(``);
+
+      tbody.innerHTML = html +
+        `<tr class="row-avg">` +
+          `<td>&mdash;</td>` +
+          `<td>Rerata Internal UID Jateng</td>` +
+          `<td class="num">4,39</td>` +
+          `<td class="num">87,75</td>` +
+          `<td class="num">0,00</td>` +
+        `</tr>`;
+    }
+
+    function sortJatengTable(col) {
+      if (jatengSortCol === col) {
+        jatengSortAsc = !jatengSortAsc;
+      } else {
+        jatengSortCol = col;
+        jatengSortAsc = (col === `rank` || col === `unit`);
+      }
+      renderJatengTable();
+    }
+
+    function filterJatengTable(val) {
+      jatengSearchQuery = val || ``;
+      renderJatengTable();
+    }
+
+    // ==============================
+    // 3. SKH TREND & ASPECT CHARTS
+    // ==============================
+    const SKH_SERIES = [
+      { period: `Jan`, score: 80.07, matlev: 4.00 },
+      { period: `Feb`, score: 84.40, matlev: 4.22 },
+      { period: `TW1 (Mar)`, score: 80.40, matlev: 4.02 },
+      { period: `Apr`, score: 84.77, matlev: 4.24 },
+      { period: `Mei`, score: 86.03, matlev: 4.30 },
+      { period: `TW2 (Jun)`, score: 88.67, matlev: 4.43 },
+      { period: `Jul`, score: 91.67, matlev: 4.58 },
+      { period: `Ags (Puncak)`, score: 93.33, matlev: 4.67 },
+      { period: `TW3 (Sep)`, score: 86.33, matlev: 4.32 },
+      { period: `Okt`, score: 86.33, matlev: 4.32 },
+      { period: `Nov`, score: 91.83, matlev: 4.59 }
+    ];
+
+    let skhTrendChartInstance = null;
+    let skhAspectChartInstance = null;
+
+    function renderSkhTrendChart(mode) {
+      const canvas = document.getElementById(`skhTrendChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const isScore = mode === `score`;
+      const labels = SKH_SERIES.map(function(d) { return d.period; });
+      const data = SKH_SERIES.map(function(d) { return isScore ? d.score : d.matlev; });
+      const targetThreshold = SKH_SERIES.map(function() { return isScore ? 90.0 : 4.50; });
+      const level4Threshold = SKH_SERIES.map(function() { return isScore ? 80.0 : 4.00; });
+
+      const pointColors = SKH_SERIES.map(function(d) {
+        if (d.period.indexOf(`Ags`) !== -1) return TOKENS.data3;
+        if (d.period.indexOf(`TW3`) !== -1) return TOKENS.data4;
+        if (d.period === `Nov`) return TOKENS.data2;
+        return TOKENS.data1;
+      });
+
+      if (skhTrendChartInstance) {
+        skhTrendChartInstance.destroy();
+      }
+
+      skhTrendChartInstance = new Chart(canvas, {
+        type: `line`,
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: isScore ? `Skor Realisasi SKH` : `Nilai Matlev SKH`,
+              data: data,
+              borderColor: TOKENS.data1,
+              backgroundColor: TOKENS.data1,
+              borderWidth: 2.5,
+              pointRadius: 5,
+              pointHoverRadius: 7,
+              pointBackgroundColor: pointColors,
+              pointBorderColor: TOKENS.ink,
+              pointBorderWidth: 1,
+              tension: 0.18
+            },
+            {
+              label: isScore ? `Target Level 5 Stabil (90,00)` : `Target Level 5 Stabil (4,50)`,
+              data: targetThreshold,
+              borderColor: TOKENS.data3,
+              borderDash: [5, 5],
+              borderWidth: 1.8,
+              pointRadius: 0
+            },
+            {
+              label: isScore ? `Batas Atas Level 4 (80,00)` : `Batas Atas Level 4 (4,00)`,
+              data: level4Threshold,
+              borderColor: TOKENS.data4,
+              borderDash: [3, 3],
+              borderWidth: 1.5,
+              pointRadius: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: `top`,
+              labels: { font: { family: TOKENS.fontLabel, size: 11 }, color: TOKENS.ink }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return ` ` + ctx.dataset.label + `: ` + ctx.raw.toFixed(2).replace(`.`, `,`);
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              min: isScore ? 76 : 3.80,
+              max: isScore ? 96 : 4.80,
+              grid: { color: TOKENS.grid },
+              ticks: {
+                font: { family: TOKENS.fontLabel, size: 11 },
+                color: TOKENS.muted,
+                callback: function(v) { return v.toFixed(isScore ? 0 : 2).replace(`.`, `,`); }
+              }
+            },
+            x: {
+              grid: { display: false },
+              ticks: {
+                font: { family: TOKENS.fontBody, size: 11 },
+                color: TOKENS.ink
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function setSkhChartMode(mode) {
+      const btnScore = document.getElementById(`skh-mode-score`);
+      const btnMatlev = document.getElementById(`skh-mode-matlev`);
+      if (btnScore) btnScore.classList.toggle(`is-active`, mode === `score`);
+      if (btnMatlev) btnMatlev.classList.toggle(`is-active`, mode === `matlev`);
+      renderSkhTrendChart(mode);
+    }
+
+    function renderSkhAspectChart(focusMode) {
+      const canvas = document.getElementById(`skhAspectChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const labels = [`Tata Kelola (30%)`, `Kinerja (30%)`, `SDM (10%)`, `Anggaran (10%)`, `Infrastruktur (10%)`, `Peralatan (10%)`];
+      const pctTw2 = [100, 80, 100, 60.1, 93.3, 93.3];
+      const pctTw3 = [100, 60, 100, 90.0, 100, 93.3];
+      const pctNov = [100, 75, 100, 100, 100, 93.3];
+
+      const datasets = focusMode === `nov`
+        ? [
+            {
+              label: `Realisasi Nov 2026 (% Capaian)`,
+              data: pctNov,
+              backgroundColor: [TOKENS.data1, TOKENS.data4, TOKENS.data1, TOKENS.data3, TOKENS.data1, TOKENS.data2],
+              borderRadius: 2
+            },
+            {
+              label: `Target Maksimal (100%)`,
+              data: [100, 100, 100, 100, 100, 100],
+              backgroundColor: TOKENS.context,
+              borderRadius: 2
+            }
+          ]
+        : [
+            { label: `TW2 (Jun)`, data: pctTw2, backgroundColor: TOKENS.context, borderRadius: 2 },
+            { label: `TW3 (Sep)`, data: pctTw3, backgroundColor: TOKENS.data4, borderRadius: 2 },
+            { label: `Nov 2026`, data: pctNov, backgroundColor: TOKENS.data1, borderRadius: 2 }
+          ];
+
+      if (skhAspectChartInstance) {
+        skhAspectChartInstance.destroy();
+      }
+
+      skhAspectChartInstance = new Chart(canvas, {
+        type: `bar`,
+        data: { labels: labels, datasets: datasets },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: `top`,
+              labels: { font: { family: TOKENS.fontLabel, size: 11 }, color: TOKENS.ink }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) { return ` ` + ctx.dataset.label + `: ` + ctx.raw.toFixed(1).replace(`.`, `,`) + `%`; }
+              }
+            }
+          },
+          scales: {
+            x: {
+              min: 0,
+              max: 105,
+              grid: { color: TOKENS.grid },
+              ticks: {
+                font: { family: TOKENS.fontLabel, size: 11 },
+                color: TOKENS.muted,
+                callback: function(v) { return v + `%`; }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                font: { family: TOKENS.fontBody, size: 11, weight: `600` },
+                color: TOKENS.ink
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function setAspectFocus(mode) {
+      const btnAll = document.getElementById(`aspect-btn-all`);
+      const btnNov = document.getElementById(`aspect-btn-nov`);
+      if (btnAll) btnAll.classList.toggle(`is-active`, mode === `all`);
+      if (btnNov) btnNov.classList.toggle(`is-active`, mode === `nov`);
+      renderSkhAspectChart(mode);
+    }
+
+    // ==============================
+    // 4. SPLN U2.011-2: 2026 ZONING EXPLORER
+    // ==============================
+    const ZONE_SPECS = {
+      out: {
+        code: `ZONA 01 &middot; JARAK TERDEKAT DARI PINTU`,
+        title: `Area Pengeluaran &amp; Bongkar Muat`,
+        status: `Transisi Keluar`,
+        desc: `Berlokasi paling dekat dengan pintu akses dan jalur forklift untuk mempercepat waktu pelayanan distribusi serta meminimalkan manuver silang di dalam gudang tertutup maupun terbuka.`,
+        materials: `Penyerahan material fast moving (layanan 1 fase, 3 fase, kWh meter, MCB) sebelum dimuat ke kendaraan operasional.`,
+        rules: `Wajib bebas hambatan, dilengkapi garis demarkasi kuning/hitam, rambu K3 (SPLN U2.005: 2023), serta titik parkir alat angkat/angkut yang jelas.`
+      },
+      in: {
+        code: `ZONA 02 &middot; PEMERIKSAAN AWAL`,
+        title: `Area Penerimaan (Terima &middot; Karantina &middot; Tolak)`,
+        status: `Inspeksi Kedatangan`,
+        desc: `Dibagi menjadi sub-area terima, karantina, dan tolak agar material yang baru datang atau dikembalikan tidak langsung bercampur dengan stok layak pakai sebelum diverifikasi kelayakan dan status akuntansinya.`,
+        materials: `Material pengadaan baru sebelum masuk rak/palet, serta material retur proyek sebelum klasifikasi status [B/S/G/P/H].`,
+        rules: `Setiap material retur wajib segera dipilah menjadi 5 status dan dilabeli kode warna sebelum dipindahkan ke blok masing-masing.`
+      },
+      B: {
+        code: `ZONA 03 &middot; STATUS [B] BARU (KATEGORI K1)`,
+        title: `Area Penyimpanan Material Baru [B]`,
+        status: `Layak Pakai &middot; Prioritas Fast Moving`,
+        desc: `Menyimpan persediaan material normal yang masih baru, baik, dan siap pakai tanpa perbaikan. Penataan rak mengikuti urutan kecepatan pergerakan: layanan 1 fase (terdekat) hingga perluasan jaringan TM (lebih dalam).`,
+        materials: `Gudang Tertutup Berdinding: kWh meter, MCB, Segel, Modem, CT/PT, Arrester, Relai, FCO, Isolator Polimer. Gudang Terbuka: Tiang beton/baja, Kabel SKTM/SUTM/SKUTR, Konduktor AAAC, Pembesian JTM. Gudang Tanpa Dinding: Transformator distribusi, PHB-TR, Kabel NYY.`,
+        rules: `Rak barang kecil disusun penuh dan seimbang sesuai kapasitas beban Tabel 1 SPLN U2.011-2: 2026 serta batas tumpukan kemasan.`
+      },
+      S: {
+        code: `ZONA 04 &middot; STATUS [S] STANDBY (KATEGORI K2 / K6)`,
+        title: `Area Penyimpanan Material Standby [S]`,
+        status: `Cadangan Keandalan / Bekas Layak Pakai`,
+        desc: `Menampung material cadangan keandalan operasi maupun material bekas layak pakai (K6) serta hasil retrofit (K2) yang siap diterjunkan untuk pemulihan gangguan jaringan.`,
+        materials: `kWh meter, MCB, Modem, Kotak APP-TR, PHB-TR/TM, Sakelar TM (LBS, Recloser), Transformator distribusi, dan Isolator keramik/polimer (disesuaikan jenis gudang pada Tabel 5).`,
+        rules: `Demarkasi papan nama berwarna dan rantai pembatas warna wajib konsisten agar stok standby tidak tertukar dengan pengadaan baru.`
+      },
+      G: {
+        code: `ZONA 05 &middot; STATUS [G] GARANSI`,
+        title: `Area Penyimpanan Material Garansi [G]`,
+        status: `Dalam Masa Klaim Pabrikan`,
+        desc: `Zona terisolasi khusus untuk material yang mengalami kendala teknis dalam masa garansi kontrak agar bukti fisik terjaga dan proses penggantian oleh pabrikan tidak terhambat.`,
+        materials: `kWh meter, MCB, Konektor TR, Joint sleeve TR, CT &amp; PT TM, Arrester, Relai, FCO, Pengikat TM, Cover bushing, hingga Transformator dan Sakelar TM.`,
+        rules: `Label status [G] dan dokumen berita acara garansi harus melekat pada palet/keranjang untuk audit berkala.`
+      },
+      P: {
+        code: `ZONA 06 &middot; STATUS [P] PERBAIKAN (KATEGORI K3 / K7)`,
+        title: `Area Penyimpanan Material Perbaikan [P]`,
+        status: `Rusak Ringan &middot; Ekonomis Diperbaiki`,
+        desc: `Menampung material baru maupun bekas yang mengalami penurunan kondisi ringan namun secara teknis dan ekonomis masih layak diperbaiki/direkondisi untuk kembali menjadi stok siap pakai.`,
+        materials: `PHB-TR (gudang tertutup tanpa dinding/terbuka), Kotak APP-TR, PHB-TM (gudang tertutup berdinding), Sakelar TM (LBS, Recloser), dan Transformator distribusi (gudang terbuka).`,
+        rules: `Wajib tersedia bak penampung limbah cair/minyak trafo dan Spill Kit di sekitar area perbaikan atau penyimpanan trafo agar aman lingkungan.`
+      },
+      H: {
+        code: `ZONA 07 &middot; JARAK TERJAUH DARI PINTU (KATEGORI K5 / K8)`,
+        title: `Area Penyimpanan Material Usul Hapus [H] / ATTB`,
+        status: `Rusak Berat &middot; Tidak Layak Pakai`,
+        desc: `Berada pada titik terjauh dari pintu agar tidak mengganggu alur keluar-masuk harian. Pada Tabel 5 SPLN U2.011-2: 2026, hampir seluruh material berstatus [H] (termasuk kWh meter, MCB, Relai, Trafo, PHB-TM dengan relai dilepas) diarahkan ke Gudang Terbuka atau Gudang Tanpa Dinding sebelum dihapuskan.`,
+        materials: `Seluruh aset rusak berat/usang (K5 dan K8) dan limbah non-B3 (mengacu juga SPLN U2.010: 2025 untuk bangunan ATTB; limbah B3 ditempatkan di bangunan khusus area limbah B3).`,
+        rules: `Titik krusial bagi UP3 Sukoharjo: keterlambatan penghapusan status [H] menjadi penyebab utama jatuhnya skor Kinerja TW3 (18/30).`
+      }
+    };
+
+    function selectWarehouseZone(zoneKey) {
+      const allKeys = Object.keys(ZONE_SPECS);
+      allKeys.forEach(function(k) {
+        const btn = document.getElementById(`zone-btn-` + k);
+        if (btn) btn.classList.toggle(`is-selected`, k === zoneKey);
+      });
+
+      const panel = document.getElementById(`zone-detail-panel`);
+      const spec = ZONE_SPECS[zoneKey];
+      if (!panel || !spec) return;
+
+      panel.innerHTML =
+        `<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-xs);">` +
+          `<span class="dossier-meta" style="color: var(--secondary); font-weight: 600;">` + spec.code + `</span>` +
+          `<span class="badge badge-gold">` + spec.status + `</span>` +
+        `</div>` +
+        `<h4 style="font-family: var(--font-headline); font-size: 1.25rem; margin: 0 0 var(--space-xs) 0;">` + spec.title + `</h4>` +
+        `<p class="prose" style="font-size: 0.9375rem; margin-bottom: var(--space-sm);">` + spec.desc + `</p>` +
+        `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: var(--space-md); border-top: var(--card-border); padding-top: var(--space-sm);">` +
+          `<div><span class="field-label">Cakupan Material (Tabel 5 SPLN)</span><p style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem;">` + spec.materials + `</p></div>` +
+          `<div><span class="field-label">Ketentuan K3L &amp; Demarkasi</span><p style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem;">` + spec.rules + `</p></div>` +
+        `</div>`;
+    }
+
+    // ==============================
+    // 5. ROADMAP CHECKLIST PROJECTION
+    // ==============================
+    function updateRoadmapProjection() {
+      const checks = document.querySelectorAll(`#roadmap-list .action-check`);
+      let bonus = 0;
+      checks.forEach(function(cb) {
+        const item = cb.closest(`.action-item`);
+        if (item) item.classList.toggle(`is-done`, cb.checked);
+        if (cb.checked) {
+          const pts = parseFloat(cb.dataset.points || `0`);
+          if (!isNaN(pts)) bonus += pts;
+        }
+      });
+
+      const baseScore = 91.83;
+      const projScore = Math.min(100, baseScore + bonus);
+      const projMatlev = projScore / 20;
+
+      const sEl = document.getElementById(`roadmap-proj-score`);
+      const mEl = document.getElementById(`roadmap-proj-matlev`);
+      if (sEl) sEl.textContent = projScore.toFixed(2).replace(`.`, `,`);
+      if (mEl) mEl.textContent = `(Matlev ` + projMatlev.toFixed(2).replace(`.`, `,`) + `)`;
+    }
+
+    function resetRoadmapChecks() {
+      const checks = document.querySelectorAll(`#roadmap-list .action-check`);
+      checks.forEach(function(cb) { cb.checked = false; });
+      updateRoadmapProjection();
+    }
+
+    // ==============================
+    // 6. SCROLL REVEAL & INIT
+    // ==============================
+    function initRevealObserver() {
+      const els = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach(function(el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(function(el) { obs.observe(el); });
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function() {
+      initWeightsChart();
+      renderNationalChart(`all`);
+      initJatengChart();
+      renderJatengTable();
+      renderSkhTrendChart(`score`);
+      renderSkhAspectChart(`all`);
+      selectWarehouseZone(`B`);
+      updateSimulatorCalculations();
+      initRevealObserver();
+    });
+  </script>
+</body>
+</html>
